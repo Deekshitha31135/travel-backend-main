@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-backend
+  labels:
+    app: tms-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tms-backend
+  template:
+    metadata:
+      labels:
+        app: tms-backend
+    spec:
+      containers:
+        - name: tms-backend
+          image: your-dockerhub-username/tms-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: "mysql.default.svc.cluster.local"
+            - name: DB_USER
+              value: "root"
+            - name: DB_PASS
+              value: "password"
+            - name: JWT_SECRET
+              value: "secret123"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
